@@ -1,0 +1,86 @@
+# Before Installing
+
+Note that Taiwins project is under active development and far from *perfect*. It provides just enough features to be used daily, more features are coming.
+
+# Installing and running
+
+Installing taiwins is straight-forward, right now the easiest way is directly get it from Archlinux [aur](https://aur.archlinux.org/packages/taiwins-git/), otherwise, compiling taiwins can be done with 3 simple steps.
+
+```bash
+git clone https://github.com/taiwins/taiwins.git && cd taiwins
+cmake -S. -Bbuild && cd build
+make -j4 install
+```
+
+and running taiwins using 
+
+```bash
+taiwins taiwins-shell taiwins-console
+```
+
+
+# Configuration
+Taiwins is build to be extensible, configuration is done through lua at the moment, you can do quite few things right now. Including changing bindings, changing windows layout. You have the main configuration, an example of configuration is at [docs/config.lua](docs/config.lua). 
+
+Taiwins comes with a shell implementation and an application launcher, they have their own configs as well. By default, you can start taiwins without config to get the default experience.
+
+## Main Configuration
+taiwins will look for configuration under `${XDG_CONFIG_HOME}/taiwins/config.lua`, usually it is the `/home/username/.config/taiwins/config.lua`.
+
+### Main Taiwins Object
+```lua
+taiwins = require('taiwins')
+compositor = taiwins.compositor() --this get your the main compositor object
+```
+### Setting Input Binding.
+you can bind key, pointer and touch through `compositor.bind_key()`, `compositor.bind_btn()`, `compositor.bind_axis()` and `compositor.bind_touch()`. 
+
+They take a binding sequence (eg, "Super-x,Super-c" ) and a binding(builtin binding or a lua function) as arguments. Here is the reference of builtin bindings:
+```c
+TW_QUIT_BINDING,
+TW_RELOAD_CONFIG_BINDING,
+//QUIT taiwins, rerun configuration
+//console
+TW_OPEN_CONSOLE_BINDING,
+//shell
+TW_ZOOM_AXIS_BINDING,
+TW_ALPHA_AXIS_BINDING,
+//views
+TW_MOVE_PRESS_BINDING,
+TW_FOCUS_PRESS_BINDING,
+//workspace
+TW_SWITCH_WS_LEFT_BINDING,
+TW_SWITCH_WS_RIGHT_BINDING,
+TW_SWITCH_WS_RECENT_BINDING,
+TW_TOGGLE_FLOATING_BINDING,
+TW_TOGGLE_VERTICAL_BINDING,
+TW_VSPLIT_WS_BINDING,
+TW_HSPLIT_WS_BINDING,
+TW_MERGE_BINDING,
+//resize
+TW_RESIZE_ON_LEFT_BINDING,
+TW_RESIZE_ON_RIGHT_BINDING,
+//view cycling
+TW_NEXT_VIEW_BINDING,
+```
+
+### Setting keyboard layout.
+You can setup the xkb rules for taiwins to use, example is below
+```lua
+compositor.keyboard_model('pc105')
+compositor.keyboard_layout('us')
+compositor.keyboard_options('ctrl:swap_lalt_lctl')
+```
+
+### Setting up the key repeat.
+```lua
+compositor.repeat_info(20, --repeat rate
+                       400) --initial delay
+```
+
+## Shell Configuration
+Taiwins shell is looking for `${XDG_CONFIG_HOME}/taiwins/shell.lua`
+### main shell object
+## Console Configuration
+Taiwins console is looking for `${XDG_CONFIG_HOME}/taiwins/console.lua`
+#
