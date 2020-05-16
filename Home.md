@@ -118,7 +118,7 @@ TODO
 
 ## Shell Configuration
 Taiwins shell is looking for `${XDG_CONFIG_HOME}/taiwins/shell.lua`
-
+Refer to [Shell Configuration page](https://github.com/taiwins/taiwins/wiki/Taiwins-Shell-Configuration).
 
 ### main shell object
 ## Console Configuration
