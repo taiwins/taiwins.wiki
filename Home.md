@@ -20,7 +20,7 @@ taiwins taiwins-shell taiwins-console
 
 
 # Configuration
-Taiwins is build to be extensible, configuration is done through lua at the moment, you can do quite few things right now. Including changing bindings, changing windows layout. You have the main configuration, an example of configuration is at [docs/config.lua](docs/config.lua). 
+Taiwins is build to be extensible, configuration is done through lua at the moment, you can do quite few things right now. Including changing bindings, changing windows layout. You have the main configuration, an example of configuration is at [docs/config.lua](https://github.com/taiwins/taiwins/blob/master/docs/config.lua). 
 
 Taiwins comes with a shell implementation and an application launcher, they have their own configs as well. By default, you can start taiwins without config to get the default experience.
 
