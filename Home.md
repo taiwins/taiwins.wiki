@@ -1,5 +1,5 @@
 <p align="center">
-<a href="#configuration">Configuration</a> &mdash;
+<a href="#configuration">Configuration</a> &#8226;
 <a href="#Documentation">Documentation</a>
 </p>
 
