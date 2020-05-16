@@ -12,7 +12,7 @@ shell = require("taiwins_shell")
 ```lua
 shell.set_wallpaper('path_to_your_wallpaper') -- note that this is a function, not method.
 ```
-### widgets configuration.
+### Widgets Configuration.
 
 You can load builtin widgets through:
 ```lua
@@ -30,12 +30,34 @@ function sample_anchor(wiget)
 end
 ```
 
-**GUI window** can be used to directly interface with specific functions(eg, turn up the volume). 
+**GUI window** can be used to directly interface with specific functions(eg, turn up the volume). For details about how to program gui window, please refer to [here](https://github.com/xeechou/love-nuklear/tree/nklua/example)
 
-The signature is 
+The example signature is 
 ```lua
 function gui_window(ui, widget) --ui allows you to draw using nuklear functions.
     ui:layoutRow('static', 30, 80, 2)
     ui:label('hello world')
 end
 ```
+
+### Adding Lua Widget
+Create widget with a table
+```lua
+shell.new_widget({
+      name = "sample",
+      brief = sample_anchor,
+      draw = gui_window,
+      --file_watch = "/proc/uptime",
+      timer = 40,
+      width = 100,
+      height = 100,
+      --device_watch = "/sys/class/backlight",
+})
+
+```
+Or, you can create the empty widget with `widget = shell.new_widget()`, then calling the the available widget method to setup them individually.
+
+Finally, call `widget:register()` to register the widget with shell.
+
+You can trigger the widget anchor update using timer, inotify file watch or udev device, note that you can only use one at a time.
+
