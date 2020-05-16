@@ -33,7 +33,7 @@ taiwins = require('taiwins')
 compositor = taiwins.compositor() --this get your the main compositor object
 ```
 ### Setting Input Binding.
-you can bind key, pointer and touch through `compositor.bind_key()`, `compositor.bind_btn()`, `compositor.bind_axis()` and `compositor.bind_touch()`. 
+you can bind key, pointer and touch through `compositor.bind_key()`, `compositor.bind_btn()`, `compositor:bind_axis()` and `compositor.bind_touch()`. 
 
 They take a binding sequence (eg, "Super-x,Super-c" ) and a binding(builtin binding or a lua function) as arguments. Here is the reference of builtin bindings:
 ```c
@@ -67,19 +67,59 @@ TW_NEXT_VIEW_BINDING,
 ### Setting keyboard layout.
 You can setup the xkb rules for taiwins to use, example is below
 ```lua
-compositor.keyboard_model('pc105')
-compositor.keyboard_layout('us')
-compositor.keyboard_options('ctrl:swap_lalt_lctl')
+compositor:keyboard_model('pc105')
+compositor:keyboard_layout('us')
+compositor:keyboard_options('ctrl:swap_lalt_lctl')
 ```
 
 ### Setting up the key repeat.
 ```lua
-compositor.repeat_info(20, --repeat rate
+compositor:repeat_info(20, --repeat rate
                        400) --initial delay
 ```
+### Setting up taiwins-shell Panel
+```lua
+compositor:panel_pos("top") --or "bottom"
+```
+
+### Enable xwayland
+enable(disable) the xwayland through
+```lua
+compositor:enable_xwayland(true) -- or false
+```
+
+### Waking up Taiwins.
+At certain point you will need to wake up the compositor, this is due to current limitation in libweston, some configurations cannot be applied at runtime(including setting up xkb rules). 
+```lua
+compositor:wake()
+```
+This is quite unfortunate, as some configuration can be done before `wake()` to have effect, some need to be done after `wake()`. Hope it will change in the future. The configuration below would need to run after `wake()`.
+
+### Desktop Related configuration
+Taiwins is a stacking as well as a tiling window system, you can use it in either way. It has the concept of workspace, currently the limit is 8.
+
+To get the workspaces
+```lua
+for _, ws in ipairs(compositor:workspaces()) do
+    ws.set_layout('floating') -- or tiling as you like.
+end
+```
+For tiling windows users, you can set the gaps between windows through
+```lua
+compositor.desktop_gaps(10, --inner gaps
+                        10) --outer gaps
+```
+
+### Theme configuration
+Taiwins has a taiwins-theme protocol, clients can use this protocol to determine the look and feel in certain way. This is quite a big topic, stay tuned.
+
+### Output configuration
+TODO
 
 ## Shell Configuration
 Taiwins shell is looking for `${XDG_CONFIG_HOME}/taiwins/shell.lua`
+
+
 ### main shell object
 ## Console Configuration
 Taiwins console is looking for `${XDG_CONFIG_HOME}/taiwins/console.lua`
