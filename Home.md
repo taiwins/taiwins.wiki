@@ -1,3 +1,9 @@
+<p align="center">
+<a href="#configuration">Configuration</a> &mdash;
+<a href="#Documentation">Documentation</a>
+</p>
+
+
 # Before Installing
 
 Note that Taiwins project is under active development and far from *perfect*. It provides just enough features to be used daily, more features are coming.
@@ -123,4 +129,6 @@ Refer to [Shell Configuration page](https://github.com/taiwins/taiwins/wiki/Taiw
 ### main shell object
 ## Console Configuration
 Taiwins console is looking for `${XDG_CONFIG_HOME}/taiwins/console.lua`
-#
+
+# Documentation
+Documentation is currently generated at build through doxygen. As we have a website [taiwins.org](https://taiwins.org), I will put the documentation there soon.
