@@ -13,15 +13,15 @@ Note that Taiwins project is under active development and far from *perfect*. It
 Installing taiwins is straight-forward, right now the easiest way is directly get it from Archlinux [aur](https://aur.archlinux.org/packages/taiwins-git/), otherwise, compiling taiwins can be done with 3 simple steps.
 
 ```bash
-git clone https://github.com/taiwins/taiwins.git && cd taiwins
-cmake -S. -Bbuild && cd build
-make -j4 install
+git clone --recursive https://github.com/taiwins/taiwins.git && cd taiwins
+meson build 
+ninja -C build
 ```
 
 and running taiwins using 
 
 ```bash
-taiwins taiwins-shell taiwins-console
+taiwins -s /path/to/taiwins-shell -c /path/to/taiwins-console
 ```
 
 
