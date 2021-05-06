@@ -94,12 +94,22 @@ enable(disable) the xwayland through
 compositor:enable_xwayland(true) -- or false
 ```
 
-### Waking up Taiwins.
-At certain point you will need to wake up the compositor, this is due to current limitation in libweston, some configurations cannot be applied at runtime(including setting up xkb rules). 
-```lua
-compositor:wake()
+### Font configuration
+taiwins uses fontconfig for finding the correct icon fonts on your system. While the [configuration](https://www.freedesktop.org/software/fontconfig/fontconfig-user.html) is quite complex, here is a snippet you can use, for example if we use the Nerd font "DejaVuSansMono Nerd Font":
 ```
-This is quite unfortunate, as some configuration can be done before `wake()` to have effect, some need to be done after `wake()`. Hope it will change in the future. The configuration below would need to run after `wake()`.
+<?xml version="1.0"?>                                                                                                                                                    
+<!DOCTYPE fontconfig SYSTEM "/etc/fonts/fonts.dtd">                                                                                                                      
+ <fontconfig>                                                                                                                                                             
+        <match target="pattern">                                                                                                                                         
+          <test qual="any" name="family">                                                                                                                                
+           <string>icons</string>                                                                                                                                       
+          </test>                                                                                                                                                        
+         <edit name="family" mode="prepend">                                                                                                                            
+            <string>DejaVuSansMono Nerd Font</string>                                                                                                                    
+         </edit>                                                                                                                                                        
+        </match>                                                                                                                                                         
+</fontconfig>                                                                                                                                                            
+```
 
 ### Desktop Related configuration
 Taiwins is a stacking as well as a tiling window system, you can use it in either way. It has the concept of workspace, currently the limit is 8.
@@ -129,6 +139,7 @@ Refer to [Shell Configuration page](https://github.com/taiwins/taiwins/wiki/Taiw
 ### main shell object
 ## Console Configuration
 Taiwins console is looking for `${XDG_CONFIG_HOME}/taiwins/console.lua`
+
 
 # Documentation
 Documentation is currently generated at build through doxygen. As we have a website [taiwins.org](https://taiwins.org), I will put the documentation there soon.
